@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pricing — TypedByAI</title>
+<link rel="stylesheet" href="../style.css"/>
+<style>
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    margin: 0 60px 80px;
+  }
+
+  .price-card {
+    background: var(--white);
+    padding: 56px 44px;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .price-card:hover { background: var(--cream); }
+
+  .price-card.featured {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .price-card.featured:hover { background: #1a1612; }
+
+  .price-badge {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .price-card.featured .price-badge { color: rgba(185,28,28,0.8); }
+
+  .price-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 88px;
+    line-height: 1;
+    color: var(--black);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  .price-card.featured .price-amount { color: var(--white); }
+
+  .price-amount sup {
+    font-family: 'Courier Prime', monospace;
+    font-size: 28px;
+    vertical-align: super;
+    letter-spacing: 0;
+  }
+
+  .price-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  .price-card.featured .price-name { color: var(--white); }
+
+  .price-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    min-height: 60px;
+  }
+
+  .price-card.featured .price-desc { color: rgba(255,255,255,0.45); }
+
+  .price-features {
+    list-style: none;
+    margin-bottom: 44px;
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+  }
+
+  .price-card.featured .price-features { border-color: rgba(255,255,255,0.1); }
+
+  .price-features li {
+    font-size: 13px;
+    color: var(--black);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .price-card.featured .price-features li {
+    color: rgba(255,255,255,0.7);
+    border-color: rgba(255,255,255,0.08);
+  }
+
+  .price-features li::before {
+    content: '—';
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 0;
+  }
+
+  .price-card.featured .btn {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+    width: 100%;
+    text-align: center;
+  }
+
+  .price-card:not(.featured) .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ── COMPARE TABLE ── */
+  .compare-section {
+    padding: 80px 60px 120px;
+  }
+
+  .compare-section h2 {
+    font-size: clamp(28px, 3.5vw, 48px);
+    margin-bottom: 48px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  thead th {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 2px solid var(--black);
+  }
+
+  thead th:first-child { width: 40%; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: var(--cream); }
+
+  tbody td {
+    padding: 16px 20px;
+    color: var(--black);
+    line-height: 1.5;
+  }
+
+  tbody td:not(:first-child) {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+  }
+
+  .check { color: var(--red); }
+  .dash { color: rgba(13,12,10,0.2); }
+
+  @media (max-width: 768px) {
+    .pricing-grid { grid-template-columns: 1fr; margin: 0 24px 60px; }
+    .compare-section { padding: 60px 24px; }
+    table { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">Typed<span>By</span>AI</a>
+  <ul class="nav-links">
+    <li><a href="how-it-works.html">How it works</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="story.html">Tell us a story</a></li>
+    <li class="nav-cta"><a href="order.html">Order now</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <span class="overline">Pricing</span>
+  <h1>Simple pricing.<br/>No surprises.</h1>
+  <p>One letter, a bundle, or a corporate plan. Pay once, send something that lasts.</p>
+</div>
+
+<!-- PRICING CARDS -->
+<div class="pricing-grid">
+  <div class="price-card reveal">
+    <span class="price-badge">Single letter</span>
+    <div class="price-amount"><sup>$</sup>9</div>
+    <div class="price-name">One & Done</div>
+    <p class="price-desc">One letter, one person, one moment worth preserving.</p>
+    <ul class="price-features">
+      <li>AI-written personal letter</li>
+      <li>Physically typewritten on paper</li>
+      <li>Kraft envelope, hand-sealed</li>
+      <li>3–5 business day delivery</li>
+      <li>One revision round</li>
+    </ul>
+    <a href="order.html" class="btn btn-filled">Order now</a>
+  </div>
+
+  <div class="price-card featured reveal">
+    <span class="price-badge">★ Most popular</span>
+    <div class="price-amount"><sup>$</sup>24</div>
+    <div class="price-name">Bundle of Three</div>
+    <p class="price-desc">For the people in your life who deserve more than a text message.</p>
+    <ul class="price-features">
+      <li>3 AI-written personal letters</li>
+      <li>All physically typewritten</li>
+      <li>Individual kraft envelopes</li>
+      <li>Priority 2-day dispatch</li>
+      <li>Unlimited revisions</li>
+    </ul>
+    <a href="order.html" class="btn">Order bundle</a>
+  </div>
+
+  <div class="price-card reveal">
+    <span class="price-badge">Corporate</span>
+    <div class="price-amount"><sup>$</sup>79</div>
+    <div class="price-name">Monthly Plan</div>
+    <p class="price-desc">For teams, clients, and people who mean business — literally.</p>
+    <ul class="price-features">
+      <li>10 letters per month</li>
+      <li>Custom letterhead available</li>
+      <li>Branded envelopes</li>
+      <li>Bulk CSV upload</li>
+      <li>Dedicated account manager</li>
+    </ul>
+    <a href="order.html" class="btn btn-filled">Get in touch</a>
+  </div>
+</div>
+
+<!-- COMPARISON TABLE -->
+<section class="compare-section">
+  <h2 class="reveal">What's included.</h2>
+  <table class="reveal">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Single ($9)</th>
+        <th>Bundle ($24)</th>
+        <th>Corporate ($79)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>AI-written by Claude</td><td class="check">YES</td><td class="check">YES</td><td class="check">YES</td></tr>
+      <tr><td>Physical typewriter</td><td class="check">YES</td><td class="check">YES</td><td class="check">YES</td></tr>
+      <tr><td>Kraft envelope</td><td class="check">YES</td><td class="check">YES</td><td class="check">YES</td></tr>
+      <tr><td>Number of letters</td><td>1</td><td>3</td><td>10 / mo</td></tr>
+      <tr><td>Dispatch time</td><td>48 hours</td><td>24 hours</td><td>Same day</td></tr>
+      <tr><td>Revision rounds</td><td>1</td><td>Unlimited</td><td>Unlimited</td></tr>
+      <tr><td>Custom letterhead</td><td class="dash">—</td><td class="dash">—</td><td class="check">YES</td></tr>
+      <tr><td>Branded envelopes</td><td class="dash">—</td><td class="dash">—</td><td class="check">YES</td></tr>
+      <tr><td>CSV bulk upload</td><td class="dash">—</td><td class="dash">—</td><td class="check">YES</td></tr>
+      <tr><td>International shipping</td><td>+$4</td><td>+$4</td><td>Included</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand">Typed<span>By</span>AI</div>
+    <p class="footer-tagline">Real letters. Written by AI.<br/>Typed by machine. Mailed with care.</p>
+  </div>
+  <div class="footer-nav">
+    <h4>Pages</h4>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="story.html">Tell us a story</a>
+    <a href="order.html">Order now</a>
+  </div>
+  <div class="footer-nav">
+    <h4>Info</h4>
+    <a href="#">Powered by Claude (Anthropic)</a>
+    <a href="#">Built in one day</a>
+    <a href="#">contact@typewriterai.com</a>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 TypedByAI. All letters typewritten with care.</p>
+    <p>Shipped by sunset · One-person business</p>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

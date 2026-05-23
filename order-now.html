@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing Plans</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #111827;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .title {
+      text-align: center;
+      color: white;
+      margin-bottom: 50px;
+    }
+
+    .title h1 {
+      font-size: 52px;
+      margin-bottom: 12px;
+    }
+
+    .title p {
+      color: #cbd5e1;
+      font-size: 18px;
+    }
+
+    /* Pricing Cards */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 80px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 35px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .featured {
+      background: #111827;
+      color: white;
+      border: 2px solid #2563eb;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #ef4444;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .price {
+      font-size: 70px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #2563eb;
+    }
+
+    .featured .price {
+      color: white;
+    }
+
+    .plan-name {
+      font-size: 30px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .description {
+      margin-bottom: 30px;
+      line-height: 1.7;
+      color: #6b7280;
+    }
+
+    .featured .description {
+      color: rgba(255,255,255,0.75);
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 35px;
+    }
+
+    .features li {
+      padding: 12px 0;
+      border-bottom: 1px solid #e5e7eb;
+      line-height: 1.5;
+    }
+
+    .featured .features li {
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .features li::before {
+      content: "✔ ";
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+      background: #2563eb;
+      color: white;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      transform: scale(1.02);
+    }
+
+    /* Table */
+
+    .table-section {
+      background: white;
+      border-radius: 18px;
+      padding: 40px;
+      overflow-x: auto;
+    }
+
+    .table-section h2 {
+      margin-bottom: 30px;
+      font-size: 36px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 18px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: center;
+    }
+
+    th:first-child,
+    td:first-child {
+      text-align: left;
+      font-weight: bold;
+    }
+
+    th {
+      background: #f9fafb;
+    }
+
+    tr:hover {
+      background: #f3f4f6;
+    }
+
+    .yes {
+      color: #16a34a;
+      font-weight: bold;
+    }
+
+    .dash {
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      .title h1 {
+        font-size: 38px;
+      }
+
+      .price {
+        font-size: 56px;
+      }
+
+      .table-section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="title">
+      <h1>Simple Pricing</h1>
+      <p>No surprises. Just beautifully typewritten letters.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- Single -->
+      <div class="card">
+        <div class="badge">Single Letter</div>
+
+        <div class="price">$9</div>
+
+        <div class="plan-name">One & Done</div>
+
+        <p class="description">
+          One letter, one person, one moment worth preserving.
+        </p>
+
+        <ul class="features">
+          <li>AI-written personal letter</li>
+          <li>Physically typewritten on paper</li>
+          <li>Kraft envelope, hand-sealed</li>
+          <li>3–5 business day delivery</li>
+          <li>One revision round</li>
+        </ul>
+
+        <a href="#" class="btn">Order Now</a>
+      </div>
+
+      <!-- Bundle -->
+      <div class="card featured">
+        <div class="badge">★ Most Popular</div>
+
+        <div class="price">$24</div>
+
+        <div class="plan-name">Bundle of Three</div>
+
+        <p class="description">
+          For the people in your life who deserve more than a text message.
+        </p>
+
+        <ul class="features">
+          <li>3 AI-written personal letters</li>
+          <li>All physically typewritten</li>
+          <li>Individual kraft envelopes</li>
+          <li>Priority 2-day dispatch</li>
+          <li>Unlimited revisions</li>
+        </ul>
+
+        <a href="#" class="btn">Order Bundle</a>
+      </div>
+
+      <!-- Corporate -->
+      <div class="card">
+        <div class="badge">Corporate</div>
+
+        <div class="price">$79</div>
+
+        <div class="plan-name">Monthly Plan</div>
+
+        <p class="description">
+          For teams, clients, and people who mean business — literally.
+        </p>
+
+        <ul class="features">
+          <li>10 letters per month</li>
+          <li>Custom letterhead available</li>
+          <li>Branded envelopes</li>
+          <li>Bulk CSV upload</li>
+          <li>Dedicated account manager</li>
+        </ul>
+
+        <a href="#" class="btn">Get In Touch</a>
+      </div>
+
+    </div>
+
+    <!-- Comparison Table -->
+
+    <div class="table-section">
+      <h2>What's Included</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Single ($9)</th>
+            <th>Bundle ($24)</th>
+            <th>Corporate ($79)</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>AI-written by Claude</td>
+            <td class="yes">YES</td>
+            <td class="yes">YES</td>
+            <td class="yes">YES</td>
+          </tr>
+
+          <tr>
+            <td>Physical typewriter</td>
+            <td class="yes">YES</td>
+            <td class="yes">YES</td>
+            <td class="yes">YES</td>
+          </tr>
+
+          <tr>
+            <td>Kraft envelope</td>
+            <td class="yes">YES</td>
+            <td class="yes">YES</td>
+            <td class="yes">YES</td>
+          </tr>
+
+          <tr>
+            <td>Number of letters</td>
+            <td>1</td>
+            <td>3</td>
+            <td>10 / mo</td>
+          </tr>
+
+          <tr>
+            <td>Dispatch time</td>
+            <td>48 hours</td>
+            <td>24 hours</td>
+            <td>Same day</td>
+          </tr>
+
+          <tr>
+            <td>Revision rounds</td>
+            <td>1</td>
+            <td>Unlimited</td>
+            <td>Unlimited</td>
+          </tr>
+
+          <tr>
+            <td>Custom letterhead</td>
+            <td class="dash">—</td>
+            <td class="dash">—</td>
+            <td class="yes">YES</td>
+          </tr>
+
+          <tr>
+            <td>Branded envelopes</td>
+            <td class="dash">—</td>
+            <td class="dash">—</td>
+            <td class="yes">YES</td>
+          </tr>
+
+          <tr>
+            <td>CSV bulk upload</td>
+            <td class="dash">—</td>
+            <td class="dash">—</td>
+            <td class="yes">YES</td>
+          </tr>
+
+          <tr>
+            <td>International shipping</td>
+            <td>+$4</td>
+            <td>+$4</td>
+            <td>Included</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TypedByAI — Real Letters. Written by AI. Typed by Machine.</title>
+
+<style>
+
+:root {
+  --black: #0d0c0a;
+  --white: #ffffff;
+  --cream: #f7f3ee;
+  --border: #e5e7eb;
+  --muted: #6b7280;
+  --red: #b91c1c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* NAV */
+
+.nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 60px;
+  z-index: 1000;
+}
+
+.nav-logo {
+  text-decoration: none;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--black);
+}
+
+.nav-logo span {
+  color: var(--red);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--black);
+  transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--red);
+}
+
+.nav-cta a {
+  background: var(--red);
+  color: white !important;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+/* BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--black);
+  text-decoration: none;
+  color: var(--black);
+  transition: 0.3s ease;
+  font-weight: bold;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-red {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+.btn-red:hover {
+  background: #991b1b;
+}
+
+.btn-white {
+  background: white;
+  color: black;
+  border-color: white;
+}
+
+.btn-white:hover {
+  background: var(--cream);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  padding-top: 64px;
+}
+
+.hero-left {
+  padding: 100px 60px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--border);
+}
+
+.hero-number {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--red);
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: clamp(56px, 7vw, 100px);
+  margin-bottom: 30px;
+  line-height: 0.95;
+}
+
+.hero h1 em {
+  color: var(--red);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 500px;
+  margin-bottom: 45px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* RIGHT PANEL */
+
+.hero-right {
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 60px;
+  gap: 30px;
+}
+
+.keys-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 36px);
+  gap: 6px;
+}
+
+.key {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.05);
+  transition: 0.1s ease;
+}
+
+.key.active {
+  background: var(--red);
+  color: white;
+}
+
+.letter-card {
+  background: white;
+  max-width: 340px;
+  padding: 28px;
+  box-shadow: 8px 8px 0 rgba(185,28,28,0.35);
+}
+
+.letter-card-meta {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.letter-card p {
+  line-height: 2;
+  font-size: 13px;
+}
+
+.typed-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: var(--red);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-right {
+    display: none;
+  }
+
+  .hero-left {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .nav {
+    padding: 0 24px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 13px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav class="nav">
+
+  <a href="index.html" class="nav-logo">
+    Typed<span>By</span>AI
+  </a>
+
+  <ul class="nav-links">
+
+    <li>
+      <a href="how-it-works.html">
+        How it works
+      </a>
+    </li>
+
+    <li>
+      <a href="pricing.html">
+        Pricing
+      </a>
+    </li>
+
+    <li>
+      <a href="tell-us-a-story.html">
+        Tell us a story
+      </a>
+    </li>
+
+    <li class="nav-cta">
+      <a href="order-now.html">
+        Order now
+      </a>
+    </li>
+
+  </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-left">
+
+    <div class="hero-number">
+      001 — Real letters in the digital age
+    </div>
+
+    <h1>
+      Words<br>
+      worth<br>
+      <em>typing.</em>
+    </h1>
+
+    <p class="hero-sub">
+      You share the feeling. Claude writes the letter.
+      A vintage mechanical typewriter puts real ink on
+      real paper. We mail it within 48 hours.
+    </p>
+
+    <div class="hero-actions">
+
+      <a href="order-now.html" class="btn btn-red">
+        Order a letter — $9
+      </a>
+
+      <a href="how-it-works.html" class="btn">
+        See how it works
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="hero-right">
+
+    <div class="keys-grid" id="keysGrid"></div>
+
+    <div class="letter-card">
+
+      <div class="letter-card-meta">
+        TypedByAI · Letter #0047 · Birthday
+      </div>
+
+      <p id="typedText"></p>
+
+      <span class="typed-cursor"></span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+const alpha = 'QWERTYUIOPASDFGHJKLZXCVBNM,.?!'.split('');
+const grid = document.getElementById('keysGrid');
+
+alpha.forEach(k => {
+  const el = document.createElement('div');
+  el.className = 'key';
+  el.textContent = k;
+  grid.appendChild(el);
+});
+
+function flashKey() {
+
+  const keys = grid.querySelectorAll('.key');
+
+  const k = keys[Math.floor(Math.random() * keys.length)];
+
+  k.classList.add('active');
+
+  setTimeout(() => {
+    k.classList.remove('active');
+  }, 120);
+}
+
+const text =
+`Dear Marcus,
+
+Thirty years of friendship and I have never properly said this:
+you changed the direction of my life.
+
+With love,
+Dan`;
+
+let i = 0;
+
+const typedText = document.getElementById('typedText');
+
+function typeChar() {
+
+  if(i < text.length) {
+
+    typedText.textContent += text[i];
+
+    flashKey();
+
+    i++;
+
+    setTimeout(typeChar, 55 + Math.random() * 60);
+  }
+}
+
+setTimeout(typeChar, 800);
+
+</script>
+
+</body>
+</html>

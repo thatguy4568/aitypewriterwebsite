@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>How It Works — TypedByAI</title>
+<link rel="stylesheet" href="../style.css"/>
+<style>
+  /* ── PROCESS STEPS ── */
+  .process {
+    padding: 80px 60px 120px;
+  }
+
+  .step-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    min-height: 200px;
+    transition: background 0.2s;
+  }
+
+  .step-row:hover { background: var(--cream); }
+  .step-row:first-child { border-top: 1px solid var(--border); }
+
+  .step-index {
+    padding: 48px 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .step-index span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: var(--red);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+  }
+
+  .step-content {
+    padding: 48px 48px;
+    border-right: 1px solid var(--border);
+  }
+
+  .step-content h3 {
+    font-size: clamp(28px, 3vw, 44px);
+    margin-bottom: 16px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 420px;
+  }
+
+  .step-visual {
+    padding: 48px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .step-row:hover .step-badge { color: rgba(185,28,28,0.12); }
+
+  /* ── TECH STACK ── */
+  .tech-section {
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 60px;
+  }
+
+  .tech-section h2 {
+    color: var(--white);
+    font-size: clamp(32px, 4vw, 56px);
+    margin-bottom: 60px;
+    max-width: 560px;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .tech-card {
+    background: var(--black);
+    padding: 40px 36px;
+    transition: background 0.2s;
+  }
+
+  .tech-card:hover { background: #1a1612; }
+
+  .tech-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+
+  .tech-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .tech-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.8;
+  }
+
+  /* ── FAQ ── */
+  .faq-section {
+    padding: 100px 60px;
+  }
+
+  .faq-section h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    margin-bottom: 60px;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    cursor: pointer;
+  }
+
+  .faq-item:last-child { border-bottom: 1px solid var(--border); }
+
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .faq-q h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  .faq-toggle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--red);
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+  .faq-a {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.9;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    padding-top: 0;
+  }
+
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-top: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .process { padding: 60px 24px; }
+    .step-row { grid-template-columns: 40px 1fr; }
+    .step-visual { display: none; }
+    .tech-grid { grid-template-columns: 1fr; }
+    .tech-section, .faq-section { padding: 80px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">Typed<span>By</span>AI</a>
+  <ul class="nav-links">
+    <li><a href="how-it-works.html" class="active">How it works</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="story.html">Tell us a story</a></li>
+    <li class="nav-cta"><a href="order.html">Order now</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <span class="overline">The process</span>
+  <h1>From feeling<br/>to letterbox.</h1>
+  <p>Four steps. Forty-eight hours. One letter that will outlast any inbox.</p>
+</div>
+
+<!-- PROCESS STEPS -->
+<section class="process">
+  <div class="step-row reveal">
+    <div class="step-index"><span>Step 01</span></div>
+    <div class="step-content">
+      <h3>You share<br/>the story</h3>
+      <p>Fill in our simple form — who the letter is for, what the occasion is, and any personal details you want woven in. Memories, inside jokes, things you've always meant to say.</p>
+    </div>
+    <div class="step-visual"><div class="step-badge">YOU</div></div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-index"><span>Step 02</span></div>
+    <div class="step-content">
+      <h3>Claude<br/>writes it</h3>
+      <p>Anthropic's Claude transforms your story into a warm, personal letter. No templates. No filler. Every sentence crafted from the details you shared — in a voice that sounds like you.</p>
+    </div>
+    <div class="step-visual"><div class="step-badge">AI</div></div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-index"><span>Step 03</span></div>
+    <div class="step-content">
+      <h3>The machine<br/>types it</h3>
+      <p>A vintage mechanical typewriter physically strikes each character onto 100gsm laid paper. The uneven ink pressure, the texture of the keys — all genuine. No printing, no laser, no faking it.</p>
+    </div>
+    <div class="step-visual"><div class="step-badge">INK</div></div>
+  </div>
+  <div class="step-row reveal">
+    <div class="step-index"><span>Step 04</span></div>
+    <div class="step-content">
+      <h3>We mail<br/>it out</h3>
+      <p>Your letter is hand-folded, sealed in a kraft envelope, and posted within 48 hours. Standard delivery takes 3–5 business days. They'll hold something no screen can replicate.</p>
+    </div>
+    <div class="step-visual"><div class="step-badge">POST</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section class="tech-section">
+  <h2 class="reveal">The technology behind every letter.</h2>
+  <div class="tech-grid">
+    <div class="tech-card reveal">
+      <div class="tech-label">Language model</div>
+      <div class="tech-name">Claude by Anthropic</div>
+      <p class="tech-desc">Every letter is generated by Claude Sonnet — one of the most nuanced language models available. It reads your story and writes prose that feels genuinely human.</p>
+    </div>
+    <div class="tech-card reveal">
+      <div class="tech-label">Hardware</div>
+      <div class="tech-name">Vintage Typewriter + Arduino</div>
+      <p class="tech-desc">Solenoids actuate the physical keys of a vintage mechanical typewriter, controlled by an Arduino receiving characters over serial from a Raspberry Pi.</p>
+    </div>
+    <div class="tech-card reveal">
+      <div class="tech-label">Backend</div>
+      <div class="tech-name">Python + Flask API</div>
+      <p class="tech-desc">Orders flow through a Flask backend that calls the Anthropic API, streams the response to the typewriter in real time, and logs every job for dispatch.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2 class="reveal">Common questions.</h2>
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <h4>Can I see the letter before it's typed?</h4>
+      <div class="faq-toggle">+</div>
+    </div>
+    <p class="faq-a">Yes — after placing your order you'll receive an email with Claude's draft. You have one round of edits before it goes to the typewriter.</p>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <h4>What paper does the typewriter use?</h4>
+      <div class="faq-toggle">+</div>
+    </div>
+    <p class="faq-a">We use 100gsm cream laid paper — the kind that feels substantial in your hands. It's acid-free, so the letter will last for decades without yellowing.</p>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <h4>How personal does it actually feel?</h4>
+      <div class="faq-toggle">+</div>
+    </div>
+    <p class="faq-a">The more you tell us, the better. Claude is instructed to use the specific names, memories, and details you provide — not generic sentiments. Most customers say the recipients had no idea AI was involved.</p>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <h4>Do you ship internationally?</h4>
+      <div class="faq-toggle">+</div>
+    </div>
+    <p class="faq-a">Yes. International shipping takes 7–14 business days and costs $4 extra. Available to most countries.</p>
+  </div>
+  <div class="faq-item reveal">
+    <div class="faq-q">
+      <h4>What if I'm not happy with the letter?</h4>
+      <div class="faq-toggle">+</div>
+    </div>
+    <p class="faq-a">We'll rewrite it, no questions asked. If you're still not satisfied after a revision, we'll refund you in full.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand">Typed<span>By</span>AI</div>
+    <p class="footer-tagline">Real letters. Written by AI.<br/>Typed by machine. Mailed with care.</p>
+  </div>
+  <div class="footer-nav">
+    <h4>Pages</h4>
+    <a href="how-it-works.html">How it works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="story.html">Tell us a story</a>
+    <a href="order.html">Order now</a>
+  </div>
+  <div class="footer-nav">
+    <h4>Info</h4>
+    <a href="#">Powered by Claude (Anthropic)</a>
+    <a href="#">Built in one day</a>
+    <a href="#">contact@typewriterai.com</a>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 TypedByAI. All letters typewritten with care.</p>
+    <p>Shipped by sunset · One-person business</p>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 80);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
